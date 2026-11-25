@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=Omarchy Usa
+Description=Omarchy splash screen with a waving Usa flag wordmark.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/omarchy-usa
+ScriptFile=/usr/share/plymouth/themes/omarchy-usa/omarchy-usa.script
+ConsoleLogBackgroundColor=0x0b0c16
+MonospaceFont=Cantarell 11
+Font=Cantarell 11

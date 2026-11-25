@@ -1,0 +1,61 @@
+#!/bin/bash
+# Local checks for the flags.plymouth shell plugin.
+set -uo pipefail
+
+PLUGIN=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+fail=0
+
+ok()   { echo "  OK: $*"; }
+bad()  { echo "  FAIL: $*"; fail=1; }
+
+echo "== manifest =="
+if omarchy plugin validate "$PLUGIN"; then ok "omarchy plugin validate"; else bad "omarchy plugin validate"; fi
+
+echo "== layout =="
+for f in manifest.json Panel.qml apply-flag.sh reset-flag.sh README.md; do
+  [[ -f $PLUGIN/$f ]] && ok "$f" || bad "missing $f"
+done
+link=$(find "$PLUGIN" -name .git -prune -o -type l -print -quit)
+[[ -z $link ]] && ok "no symlinks" || bad "symlink: $link"
+
+for c in turkey india germany france usa ukraine russia italy; do
+  d="$PLUGIN/themes/$c"
+  [[ -d $d ]] || { bad "missing themes/$c"; continue; }
+  missing=0
+  for f in install.sh revert.sh logo.png preview-static.png "$([[ $c == turkey ]] && echo omarchy-tr || echo omarchy-$c).script" "$([[ $c == turkey ]] && echo omarchy-tr || echo omarchy-$c).plymouth"; do
+    [[ -f $d/$f ]] || { bad "themes/$c missing $f"; missing=1; }
+  done
+  frames=0
+  for n in $(seq -w 0 29); do [[ -f $d/logo-$n.png ]] && frames=$((frames + 1)); done
+  [[ $frames -eq 30 ]] && ok "themes/$c: 30 frames" || bad "themes/$c: only $frames frames"
+  [[ $missing -eq 0 ]] && ok "themes/$c: files"
+done
+
+echo "== scripts =="
+for s in "$PLUGIN"/apply-flag.sh "$PLUGIN"/reset-flag.sh \
+         "$PLUGIN"/themes/*/install.sh "$PLUGIN"/themes/*/revert.sh; do
+  if bash -n "$s"; then :; else bad "syntax: $s"; fi
+done
+ok "bash syntax checked"
+
+echo "== QML =="
+if command -v qmllint >/dev/null 2>&1; then
+  if QML2_IMPORT_PATH=/usr/share/omarchy/shell qmllint "$PLUGIN/Panel.qml" 2>/tmp/flags-qmllint.err; then
+    ok "qmllint"
+  else
+    bad "qmllint:"; cat /tmp/flags-qmllint.err
+  fi
+else
+  bad "qmllint not available"
+fi
+
+echo "== registry =="
+if omarchy plugin list --json 2>/dev/null | jq -e '.[] | select(.id == "flags.plymouth")' >/dev/null; then
+  ok "flags.plymouth is registered"
+  omarchy plugin list --json 2>/dev/null | jq '.[] | select(.id == "flags.plymouth")'
+else
+  bad "flags.plymouth is not registered (run: omarchy-shell shell rescanPlugins)"
+fi
+
+echo "== SUMMARY =="
+if [[ $fail -eq 0 ]]; then echo "PLUGIN TESTS PASSED"; else echo "PLUGIN TESTS FAILED"; exit 1; fi
