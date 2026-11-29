@@ -5,6 +5,8 @@ Omarchy kilit açma (Plymouth) ekranındaki **Omarchy wordmark**'inin içinde da
 ## İçerik
 
 - `flags.plymouth/` — kurulabilir Omarchy shell eklentisi (`bar-widget`)
+- `menu/omarchy-menu.jsonc` — **Görünüm → Kilit aç** satırını bayrak seçiciye bağlayan menü override'ı
+  (`~/.config/omarchy/extensions/omarchy-menu.jsonc` içine kopyalanır)
 - `flags.plymouth/themes/<ülke>/` — 31 bağımsız, kendi kendine yeterli Plymouth teması
   (30 animasyon karesi, script, metadata, `install.sh` / `revert.sh`)
 
@@ -23,10 +25,12 @@ Sırayla geçen animasyon: [`preview/all-flags-in-order.gif`](preview/all-flags-
 ```bash
 cp -r flags.plymouth ~/.config/omarchy/plugins/
 omarchy plugin enable flags.plymouth --section centerEnd
+mkdir -p ~/.config/omarchy/extensions
+cp menu/omarchy-menu.jsonc ~/.config/omarchy/extensions/omarchy-menu.jsonc
 omarchy restart shell
 ```
 
-Bar'daki yeni ikona tıkla, bayrak seç. Uygulama görünür bir terminalde `sudo` ile yapılır; efekt sonraki açılışta görünür. Sağ tık veya son satır stok Omarchy kilidini geri yükler.
+**Görünüm → Kilit aç** artık 31 bayrağın tamamını, stok Omarchy kilit temalarını ve varsayılan ekranı gösteren görsel seçiciyi açar. Bar ikonu da aynı seçimi sunar. Uygulama görünür bir terminalde `sudo` ile yapılır; efekt sonraki açılışta görünür. Sağ tık veya son satır stok Omarchy kilidini geri yükler.
 
 ## Test
 

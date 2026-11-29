@@ -12,7 +12,7 @@ echo "== manifest =="
 if omarchy plugin validate "$PLUGIN"; then ok "omarchy plugin validate"; else bad "omarchy plugin validate"; fi
 
 echo "== layout =="
-for f in manifest.json Panel.qml apply-flag.sh reset-flag.sh README.md; do
+for f in manifest.json Panel.qml apply-flag.sh reset-flag.sh unlock-menu.sh README.md; do
   [[ -f $PLUGIN/$f ]] && ok "$f" || bad "missing $f"
 done
 link=$(find "$PLUGIN" -name .git -prune -o -type l -print -quit)
@@ -35,7 +35,7 @@ for c in turkey india germany france usa ukraine russia italy \
 done
 
 echo "== scripts =="
-for s in "$PLUGIN"/apply-flag.sh "$PLUGIN"/reset-flag.sh \
+for s in "$PLUGIN"/apply-flag.sh "$PLUGIN"/reset-flag.sh "$PLUGIN"/unlock-menu.sh \
          "$PLUGIN"/themes/*/install.sh "$PLUGIN"/themes/*/revert.sh; do
   if bash -n "$s"; then :; else bad "syntax: $s"; fi
 done
@@ -50,6 +50,25 @@ if command -v qmllint >/dev/null 2>&1; then
   fi
 else
   bad "qmllint not available"
+fi
+
+echo "== menu integration =="
+MENU="$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
+if [[ -f $MENU ]] && grep -q '"appearance.unlock"' "$MENU" && grep -q 'unlock-menu.sh' "$MENU"; then
+  ok "Görünüm > Kilit aç uses unlock-menu.sh"
+else
+  bad "Görünüm > Kilit aç menu override missing"
+fi
+if python3 - "$MENU" <<'PY'
+import json, re, sys
+text = open(sys.argv[1]).read()
+text = re.sub(r'^\s*//.*$', '', text, flags=re.M)
+json.loads(text)
+PY
+then
+  ok "omarchy-menu.jsonc parses"
+else
+  bad "omarchy-menu.jsonc parse error"
 fi
 
 echo "== registry =="

@@ -3,6 +3,9 @@
 Omarchy shell bar widget for the animated flag wordmarks on the Plymouth
 (unlock/boot) screen.
 
+- **Görünüm → Kilit aç** now opens a picker with all 31 flags, the stock
+  Omarchy unlock themes and the default screen. Selection is applied through
+  `unlock-menu.sh` (wired in `~/.config/omarchy/extensions/omarchy-menu.jsonc`).
 - Click the bar icon to open the panel, then pick a flag.
 - Right-click the icon (or the last row) restores the stock Omarchy unlock
   screen.
