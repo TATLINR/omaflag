@@ -11,4 +11,7 @@ Omarchy shell bar widget for the animated flag wordmarks on the Plymouth
 - `themes/<country>/` contains the full, self-contained Plymouth theme
   (30 animation frames, script, metadata, installer, remover). No symlinks.
 
-Countries: Türkiye, Hindistan, Almanya, Fransa, ABD, Ukrayna, Rusya, İtalya.
+Countries (31): Türkiye, Hindistan, Almanya, Fransa, ABD, Ukrayna, Rusya,
+İtalya, Çin, İspanya, Brezilya, Venezuela, Küba, Kuzey Kore, Endonezya,
+Arjantin, İran, Danimarka, Avusturya, Hollanda, İngiltere, Güney Afrika,
+Pakistan, İsviçre, Malezya, Vietnam, Filipinler, Meksika, Şili, Kolombiya, Peru.

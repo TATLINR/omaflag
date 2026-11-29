@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=Omarchy Austria
+Description=Omarchy splash screen with a waving Austria flag wordmark.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/omarchy-austria
+ScriptFile=/usr/share/plymouth/themes/omarchy-austria/omarchy-austria.script
+ConsoleLogBackgroundColor=0x0b0c16
+MonospaceFont=Cantarell 11
+Font=Cantarell 11

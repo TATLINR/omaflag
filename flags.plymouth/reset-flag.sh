@@ -19,9 +19,11 @@ case "$current" in
   omarchy-tr)
     exec bash "$HERE/themes/turkey/revert.sh"
     ;;
-  omarchy-germany|omarchy-france|omarchy-italy|omarchy-ukraine|omarchy-russia|omarchy-india|omarchy-usa)
+  omarchy-*)
     country=${current#omarchy-}
-    exec bash "$HERE/themes/$country/revert.sh"
+    if [[ -f "$HERE/themes/$country/revert.sh" ]]; then
+      exec bash "$HERE/themes/$country/revert.sh"
+    fi
     ;;
 esac
 

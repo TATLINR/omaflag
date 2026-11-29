@@ -13,13 +13,10 @@ if (( EUID != 0 )); then
 fi
 
 country="${1:-}"
-case "$country" in
-  turkey|india|germany|france|usa|ukraine|russia|italy) ;;
-  *) fail "unknown flag '$country'" ;;
-esac
+[[ $country =~ ^[a-z]+$ ]] || fail "invalid flag id '$country'"
 
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 installer="$HERE/themes/$country/install.sh"
-[[ -f $installer ]] || fail "missing installer: $installer"
+[[ -f $installer ]] || fail "unknown flag '$country'"
 
 exec bash "$installer"

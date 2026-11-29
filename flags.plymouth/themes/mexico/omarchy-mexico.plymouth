@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=Omarchy Mexico
+Description=Omarchy splash screen with a waving Mexico flag wordmark.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/omarchy-mexico
+ScriptFile=/usr/share/plymouth/themes/omarchy-mexico/omarchy-mexico.script
+ConsoleLogBackgroundColor=0x0b0c16
+MonospaceFont=Cantarell 11
+Font=Cantarell 11

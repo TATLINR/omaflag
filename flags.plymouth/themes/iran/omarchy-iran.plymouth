@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=Omarchy İran
+Description=Omarchy splash screen with a waving İran flag wordmark.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/omarchy-iran
+ScriptFile=/usr/share/plymouth/themes/omarchy-iran/omarchy-iran.script
+ConsoleLogBackgroundColor=0x0b0c16
+MonospaceFont=Cantarell 11
+Font=Cantarell 11

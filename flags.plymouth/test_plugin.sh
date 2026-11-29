@@ -18,7 +18,10 @@ done
 link=$(find "$PLUGIN" -name .git -prune -o -type l -print -quit)
 [[ -z $link ]] && ok "no symlinks" || bad "symlink: $link"
 
-for c in turkey india germany france usa ukraine russia italy; do
+for c in turkey india germany france usa ukraine russia italy \
+  china spain brazil venezuela cuba northkorea indonesia argentina iran \
+  denmark austria netherlands england southafrica pakistan switzerland \
+  malaysia vietnam philippines mexico chile colombia peru; do
   d="$PLUGIN/themes/$c"
   [[ -d $d ]] || { bad "missing themes/$c"; continue; }
   missing=0

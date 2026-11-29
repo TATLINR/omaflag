@@ -5,10 +5,13 @@ Omarchy kilit açma (Plymouth) ekranındaki **Omarchy wordmark**'inin içinde da
 ## İçerik
 
 - `flags.plymouth/` — kurulabilir Omarchy shell eklentisi (`bar-widget`)
-- `flags.plymouth/themes/<ülke>/` — 8 bağımsız, kendi kendine yeterli Plymouth teması
+- `flags.plymouth/themes/<ülke>/` — 31 bağımsız, kendi kendine yeterli Plymouth teması
   (30 animasyon karesi, script, metadata, `install.sh` / `revert.sh`)
 
-Ülkeler: Türkiye, Hindistan, Almanya, Fransa, ABD, Ukrayna, Rusya, İtalya.
+Ülkeler (31): Türkiye, Hindistan, Almanya, Fransa, ABD, Ukrayna, Rusya, İtalya,
+Çin, İspanya, Brezilya, Venezuela, Küba, Kuzey Kore, Endonezya, Arjantin, İran,
+Danimarka, Avusturya, Hollanda, İngiltere, Güney Afrika, Pakistan, İsviçre,
+Malezya, Vietnam, Filipinler, Meksika, Şili, Kolombiya, Peru.
 
 ## Önizleme
 

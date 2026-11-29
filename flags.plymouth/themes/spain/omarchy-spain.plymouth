@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=Omarchy Spain
+Description=Omarchy splash screen with a waving Spain flag wordmark.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/omarchy-spain
+ScriptFile=/usr/share/plymouth/themes/omarchy-spain/omarchy-spain.script
+ConsoleLogBackgroundColor=0x0b0c16
+MonospaceFont=Cantarell 11
+Font=Cantarell 11
