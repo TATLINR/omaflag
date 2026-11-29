@@ -6,6 +6,11 @@ Omarchy shell bar widget for the animated flag wordmarks on the Plymouth
 - **Görünüm → Kilit aç** now opens a picker with all 31 flags, the stock
   Omarchy unlock themes and the default screen. Selection is applied through
   `unlock-menu.sh` (wired in `~/.config/omarchy/extensions/omarchy-menu.jsonc`).
+- Labels follow `~/.config/omarchy/language` (Turkish or English). Omarchy's
+  image picker title-cases file names with an ASCII-only regex, which mangles
+  Turkish names (`İspanya` → `İSpanya`). `make_selector_previews.py` therefore
+  draws the correct label into each 1600×900 preview and the picker is opened
+  without `--show-labels`; file names are ASCII slugs used only for mapping.
 - Click the bar icon to open the panel, then pick a flag.
 - Right-click the icon (or the last row) restores the stock Omarchy unlock
   screen.

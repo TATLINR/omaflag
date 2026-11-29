@@ -32,6 +32,10 @@ omarchy restart shell
 
 **Görünüm → Kilit aç** artık 31 bayrağın tamamını, stok Omarchy kilit temalarını ve varsayılan ekranı gösteren görsel seçiciyi açar. Bar ikonu da aynı seçimi sunar. Uygulama görünür bir terminalde `sudo` ile yapılır; efekt sonraki açılışta görünür. Sağ tık veya son satır stok Omarchy kilidini geri yükler.
 
+Seçici etiketleri `~/.config/omarchy/language` dosyasını izler (Türkçe/İngilizce). Omarchy'nin görsel seçici etiketleri dosya adından ASCII-only regex ile başlıklandırdığı için `İspanya` → `İSpanya` oluyordu; `make_selector_previews.py` doğru etiketi 1600×900 önizlemenin içine çizer ve seçici `--show-labels` olmadan açılır. Dosya adları yalnızca eşleştirme için ASCII slug'tır.
+
+Bayrak önizlemelerinde şeritler afiş oranında çizilir; arma/yıldız/hilal gibi öğeler resmi görsellerden en-boy oranı bozulmadan yapıştırılır (İspanya arması, Brezilya elmas/gökyüzü, Çin yıldızları, Meksika kartalı vb. ezilmez).
+
 ## Test
 
 ```bash

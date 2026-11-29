@@ -12,7 +12,7 @@ echo "== manifest =="
 if omarchy plugin validate "$PLUGIN"; then ok "omarchy plugin validate"; else bad "omarchy plugin validate"; fi
 
 echo "== layout =="
-for f in manifest.json Panel.qml apply-flag.sh reset-flag.sh unlock-menu.sh README.md; do
+for f in manifest.json Panel.qml apply-flag.sh reset-flag.sh unlock-menu.sh make_selector_previews.py README.md; do
   [[ -f $PLUGIN/$f ]] && ok "$f" || bad "missing $f"
 done
 link=$(find "$PLUGIN" -name .git -prune -o -type l -print -quit)
@@ -25,7 +25,7 @@ for c in turkey india germany france usa ukraine russia italy \
   d="$PLUGIN/themes/$c"
   [[ -d $d ]] || { bad "missing themes/$c"; continue; }
   missing=0
-  for f in install.sh revert.sh logo.png preview-static.png "$([[ $c == turkey ]] && echo omarchy-tr || echo omarchy-$c).script" "$([[ $c == turkey ]] && echo omarchy-tr || echo omarchy-$c).plymouth"; do
+  for f in install.sh revert.sh logo.png preview-static.png unlock-preview.png "$([[ $c == turkey ]] && echo omarchy-tr || echo omarchy-$c).script" "$([[ $c == turkey ]] && echo omarchy-tr || echo omarchy-$c).plymouth"; do
     [[ -f $d/$f ]] || { bad "themes/$c missing $f"; missing=1; }
   done
   frames=0
@@ -69,6 +69,35 @@ then
   ok "omarchy-menu.jsonc parses"
 else
   bad "omarchy-menu.jsonc parse error"
+fi
+
+echo "== picker labels =="
+label_bad=0
+for label in "Türkiye" "Hindistan" "İtalya" "Çin" "İspanya" "Küba" "Kuzey Kore" \
+             "İran" "İngiltere" "Güney Afrika" "İsviçre" "Şili"; do
+  grep -qF "$label" "$PLUGIN/unlock-menu.sh" || { bad "missing exact label: $label"; label_bad=1; }
+done
+[[ $label_bad -eq 0 ]] && ok "Turkish labels are exact (İspanya, not İSpanya)"
+if grep -qF 'selector_args=(--print-name --show-labels' "$PLUGIN/unlock-menu.sh"; then
+  bad "picker shows ASCII title-cased labels"
+else
+  ok "picker uses baked labels (no --show-labels by default)"
+fi
+if python3 - "$PLUGIN" <<'PY'
+import subprocess, sys, tempfile
+from pathlib import Path
+plugin = Path(sys.argv[1])
+with tempfile.TemporaryDirectory() as tmp:
+    manifest = Path(tmp) / "manifest.tsv"
+    manifest.write_text("spain\tİspanya\t" + str(plugin / "themes/spain/unlock-preview.png") + "\n", encoding="utf-8")
+    out = Path(tmp) / "out"
+    subprocess.run([sys.executable, str(plugin / "make_selector_previews.py"), str(manifest), str(out)], check=True)
+    assert (out / "spain.png").is_file()
+PY
+then
+  ok "selector preview generator"
+else
+  bad "selector preview generator"
 fi
 
 echo "== registry =="
