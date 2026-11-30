@@ -3,7 +3,7 @@
 Omarchy shell bar widget for the animated flag wordmarks on the Plymouth
 (unlock/boot) screen.
 
-- **Görünüm → Kilit aç** now opens a picker with all 31 flags, the stock
+- **Görünüm → Kilit aç** now opens a picker with all 30 flags, the stock
   Omarchy unlock themes and the default screen. Selection is applied through
   `unlock-menu.sh` (wired in `~/.config/omarchy/extensions/omarchy-menu.jsonc`).
 - Labels follow `~/.config/omarchy/language` (Turkish or English). Omarchy's
@@ -19,7 +19,7 @@ Omarchy shell bar widget for the animated flag wordmarks on the Plymouth
 - `themes/<country>/` contains the full, self-contained Plymouth theme
   (30 animation frames, script, metadata, installer, remover). No symlinks.
 
-Countries (31): Türkiye, Hindistan, Almanya, Fransa, ABD, Ukrayna, Rusya,
-İtalya, Çin, İspanya, Brezilya, Venezuela, Küba, Kuzey Kore, Endonezya,
+Countries (30): Türkiye, Hindistan, Almanya, Fransa, ABD, Ukrayna, Rusya,
+İtalya, Çin, İspanya, Brezilya, Venezuela, Küba, Endonezya,
 Arjantin, İran, Danimarka, Avusturya, Hollanda, İngiltere, Güney Afrika,
 Pakistan, İsviçre, Malezya, Vietnam, Filipinler, Meksika, Şili, Kolombiya, Peru.

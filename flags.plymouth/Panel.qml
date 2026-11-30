@@ -45,7 +45,6 @@ Panel {
     ListElement { flagId: "brazil";      label: "Brezilya" }
     ListElement { flagId: "venezuela";   label: "Venezuela" }
     ListElement { flagId: "cuba";        label: "Küba" }
-    ListElement { flagId: "northkorea";  label: "Kuzey Kore" }
     ListElement { flagId: "indonesia";   label: "Endonezya" }
     ListElement { flagId: "argentina";   label: "Arjantin" }
     ListElement { flagId: "iran";        label: "İran" }

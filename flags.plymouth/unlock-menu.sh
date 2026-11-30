@@ -27,7 +27,6 @@ ENTRIES=(
   "brazil|brazil|Brezilya|Brazil|omarchy-brazil"
   "venezuela|venezuela|Venezuela|Venezuela|omarchy-venezuela"
   "cuba|cuba|Küba|Cuba|omarchy-cuba"
-  "northkorea|northkorea|Kuzey Kore|North Korea|omarchy-northkorea"
   "indonesia|indonesia|Endonezya|Indonesia|omarchy-indonesia"
   "argentina|argentina|Arjantin|Argentina|omarchy-argentina"
   "iran|iran|İran|Iran|omarchy-iran"

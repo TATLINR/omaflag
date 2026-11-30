@@ -19,7 +19,7 @@ link=$(find "$PLUGIN" -name .git -prune -o -type l -print -quit)
 [[ -z $link ]] && ok "no symlinks" || bad "symlink: $link"
 
 for c in turkey india germany france usa ukraine russia italy \
-  china spain brazil venezuela cuba northkorea indonesia argentina iran \
+  china spain brazil venezuela cuba indonesia argentina iran \
   denmark austria netherlands england southafrica pakistan switzerland \
   malaysia vietnam philippines mexico chile colombia peru; do
   d="$PLUGIN/themes/$c"
@@ -73,7 +73,7 @@ fi
 
 echo "== picker labels =="
 label_bad=0
-for label in "Türkiye" "Hindistan" "İtalya" "Çin" "İspanya" "Küba" "Kuzey Kore" \
+for label in "Türkiye" "Hindistan" "İtalya" "Çin" "İspanya" "Küba" \
              "İran" "İngiltere" "Güney Afrika" "İsviçre" "Şili"; do
   grep -qF "$label" "$PLUGIN/unlock-menu.sh" || { bad "missing exact label: $label"; label_bad=1; }
 done
