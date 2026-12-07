@@ -37,12 +37,6 @@ git clone https://github.com/TATLINR/bayrak ~/.config/omarchy/plugins/io.github.
 omarchy plugin enable io.github.tatlinr.omaflag --section centerEnd
 ```
 
-İsteğe bağlı: **Görünüm → Kilit aç** menüsünü görsel bayrak seçiciye bağlamak
-için `extras/omarchy-menu.jsonc` içeriğini
-`~/.config/omarchy/extensions/omarchy-menu.jsonc` dosyasına ekle. Seçicide
-bayrakların yanında Omarchy'nin kendi kilit temaları ve "Varsayılan Omarchy"
-de durur.
-
 Panel bir kısayola da bağlanabilir: `omarchy-shell io.github.tatlinr.omaflag toggle`.
 
 ## Kullanım / Usage
@@ -59,7 +53,6 @@ omaflag.sh list            # bayraklar
 omaflag.sh apply tr        # Türkiye bayrağını kur
 omaflag.sh current         # etkin bayrak
 omaflag.sh reset           # stok Omarchy kilidine dön
-omaflag.sh menu            # görsel seçici
 omaflag.sh render tr dir/  # sadece kareleri üret (root gerekmez)
 ```
 
@@ -86,15 +79,12 @@ omarchy plugin remove io.github.tatlinr.omaflag
 ```
 
 `reset`, Plymouth'u `omarchy` temasına döndürür, `/usr/share/plymouth/themes/omaflag`
-klasörünü siler ve initramfs'i yeniden üretir. Menü eklemesi yaptıysan
-`~/.config/omarchy/extensions/omarchy-menu.jsonc` içinden `appearance.unlock`
-satırını sil.
+klasörünü siler ve initramfs'i yeniden üretir.
 
 ## Test
 
 Omarchy 4.5.0 ISO'su QEMU'da şifreli (LUKS) kurulup denendi: bar paneli,
-terminalde `sudo` ile kurulum, açılışta dalgalanan bayrak, `reset` ve görsel
-seçici.
+terminalde `sudo` ile kurulum, açılışta dalgalanan bayrak ve `reset`.
 
 ```bash
 bash tests/test.sh

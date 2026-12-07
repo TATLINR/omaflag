@@ -8,7 +8,6 @@
 #   omaflag.sh preview <id> <file>   write a still preview of a flag (no root)
 #   omaflag.sh apply <id>            render, then install with sudo
 #   omaflag.sh reset                 restore the stock Omarchy unlock screen
-#   omaflag.sh menu                  image picker with every flag
 #
 # Frames are rendered from the bundled SVG and from the wordmark of the
 # installed Omarchy, so the shape always matches the running version. Only
@@ -182,8 +181,7 @@ font_file() {
   fc-match -f '%{file}' 'sans:bold' 2>/dev/null || true
 }
 
-# 1600x900 picker card with the label drawn in, so Turkish names keep their
-# exact spelling (the picker's own labels title-case with an ASCII regex).
+# 1600x900 preview card with the flag's name drawn under it.
 card() {
   local source=$1 label=$2 out=$3 font args=()
   font=$(font_file)
@@ -376,67 +374,6 @@ terminal() {
   fi
 }
 
-menu() {
-  need omarchy-menu-images magick rsvg-convert
-  local cache lang stamp id tr en choice selected active
-  lang=$(language)
-  # Omarchy's own unlock themes stay selectable when this picker replaces
-  # Appearance > Unlock.
-  local themes=()
-  if command -v omarchy-plymouth-list >/dev/null 2>&1; then
-    mapfile -t themes < <(omarchy-plymouth-list 2>/dev/null)
-  fi
-  stamp="$( { sha256sum "$TABLE" "$(wordmark)" "$HERE/omaflag.sh"; printf '%s\n' "${themes[@]}"; } | sha256sum | cut -c1-16)-$lang"
-  cache="${XDG_CACHE_HOME:-$HOME/.cache}/omaflag/picker-$stamp"
-
-  if [[ ! -f $cache/.complete ]]; then
-    rm -rf -- "${XDG_CACHE_HOME:-$HOME/.cache}/omaflag"
-    mkdir -p -- "$cache"
-    local n=0 pids=() jobs
-    jobs=$(nproc 2>/dev/null || echo 4)
-    while IFS=$'\t' read -r id _ _ _ _; do
-      n=$((n + 1))
-      preview "$id" "$cache/$(printf %02d "$n")-$id.png" &
-      pids+=($!)
-      if (( ${#pids[@]} >= jobs )); then wait "${pids[0]}"; pids=("${pids[@]:1}"); fi
-    done < <(rows)
-    for id in "${pids[@]}"; do wait "$id"; done
-    if [[ -f ${OMARCHY_PATH:-/usr/share/omarchy}/default/plymouth/preview-unlock.png ]]; then
-      card "${OMARCHY_PATH:-/usr/share/omarchy}/default/plymouth/preview-unlock.png" \
-        "$([[ $lang == tr ]] && echo 'Varsayılan Omarchy' || echo 'Stock Omarchy')" "$cache/99-default.png"
-    fi
-    local name src
-    for name in "${themes[@]}"; do
-      [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || continue
-      src="$(omarchy-theme-dir "$name" 2>/dev/null)/preview-unlock.png"
-      [[ -f $src ]] || continue
-      card "$src" "$([[ $lang == tr ]] && echo 'Tema' || echo 'Theme'): $name" "$cache/98-theme-$name.png"
-    done
-    touch "$cache/.complete"
-  fi
-
-  active=$(current)
-  selected=$(find "$cache" -maxdepth 1 -name "*-$active.png" -print -quit)
-  [[ -n $selected ]] || selected=$cache/99-default.png
-  local args=(--print-name)
-  [[ -f $selected ]] && args+=(--selected "$selected")
-
-  choice=$(omarchy-menu-images "${args[@]}" "$cache") || exit 0
-  choice=${choice##*/}
-  choice=${choice%.png}
-  [[ -n $choice ]] || exit 0
-  choice=${choice#*-}
-  if [[ $choice == default ]]; then
-    terminal reset
-  elif [[ $choice == theme-* ]]; then
-    local command
-    printf -v command 'omarchy-plymouth-set-by-theme %q' "${choice#theme-}"
-    omarchy-launch-floating-terminal-with-presentation "$command"
-  else
-    terminal apply "$choice"
-  fi
-}
-
 case "${1:-}" in
   list)
     rows | cut -f1-3
@@ -458,9 +395,6 @@ case "${1:-}" in
     ;;
   reset)
     reset
-    ;;
-  menu)
-    menu
     ;;
   patch-script)
     (( $# == 2 )) || die "usage: omaflag.sh patch-script <omarchy.script>"
