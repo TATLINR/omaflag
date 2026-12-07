@@ -1,9 +1,0 @@
-// Kopyala: ~/.config/omarchy/extensions/omarchy-menu.jsonc
-// Görünüm > Kilit aç satırını dalgalı bayrak seçiciye bağlar.
-{
-  "appearance.unlock": {
-    "icon":"󰟵",
-    "aliases":["kilit","bayrak","unlock","flags"],
-    "action":"\"$HOME/.config/omarchy/plugins/flags.plymouth/unlock-menu.sh\""
-  }
-}

@@ -1,0 +1,59 @@
+# omaflag flag table. Order = picker order (Türkiye first, then roughly by
+# Omarchy usage: US ~28% of ISO downloads, then Brazil/Russia by site traffic,
+# the big European/Asian tech countries, and the per-capita leaders).
+#
+# id	Türkçe	English	keep_left	keep_right	[zoom]
+#
+# keep_left/keep_right: the part of the flag (0..1 of its width) that keeps its
+# real proportions when the flag is widened to the 800px wordmark. Everything
+# left/right of it is stretched; 0 0 stretches the whole flag, 0 1 keeps the
+# whole flag and extends its edge colours. zoom (default 1) enlarges a small
+# emblem; the flag is then cut to the wordmark height around its middle.
+tr	Türkiye	Türkiye	0.15	0.8	1.6
+us	ABD	United States	0	0.42
+br	Brezilya	Brazil	0	1
+ru	Rusya	Russia	0	0
+de	Almanya	Germany	0	0
+in	Hindistan	India	0.32	0.68
+gb	Birleşik Krallık	United Kingdom	0	0
+fr	Fransa	France	0	0
+ca	Kanada	Canada	0.25	0.75
+pl	Polonya	Poland	0	0
+nl	Hollanda	Netherlands	0	0
+es	İspanya	Spain	0.12	0.48
+it	İtalya	Italy	0	0
+ua	Ukrayna	Ukraine	0	0
+jp	Japonya	Japan	0.25	0.75
+kr	Güney Kore	South Korea	0	1
+se	İsveç	Sweden	0	0.55
+no	Norveç	Norway	0	0.55
+dk	Danimarka	Denmark	0	0.55
+fi	Finlandiya	Finland	0	0.55
+is	İzlanda	Iceland	0	0.55
+au	Avustralya	Australia	0	1
+cz	Çekya	Czechia	0	0.55
+pt	Portekiz	Portugal	0.2	0.62
+be	Belçika	Belgium	0	0
+ch	İsviçre	Switzerland	0	1
+at	Avusturya	Austria	0	0
+ro	Romanya	Romania	0	0
+ie	İrlanda	Ireland	0	0
+gr	Yunanistan	Greece	0	0.42
+hu	Macaristan	Hungary	0	0
+nz	Yeni Zelanda	New Zealand	0	1
+cn	Çin	China	0	0.5
+id	Endonezya	Indonesia	0	0
+ar	Arjantin	Argentina	0.32	0.68
+mx	Meksika	Mexico	0.33	0.67
+cl	Şili	Chile	0	0.4
+co	Kolombiya	Colombia	0	0
+pe	Peru	Peru	0	0
+za	Güney Afrika	South Africa	0	0.5
+pk	Pakistan	Pakistan	0	0.9
+my	Malezya	Malaysia	0	0.52
+vn	Vietnam	Vietnam	0.25	0.75
+ph	Filipinler	Philippines	0	0.5
+ve	Venezuela	Venezuela	0.2	0.8
+cu	Küba	Cuba	0	0.5
+ir	İran	Iran	0.3	0.7
+gb-eng	İngiltere	England	0.35	0.65

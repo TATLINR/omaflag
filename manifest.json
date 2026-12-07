@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.tatlinr.omaflag",
+  "name": "omaflag",
+  "version": "2.0.0",
+  "author": "İlknur Tatlı, Melih Emik",
+  "license": "MIT",
+  "homepage": "https://github.com/TATLINR/bayrak",
+  "description": "A waving flag inside the Omarchy wordmark on the Plymouth unlock (disk password) screen. 48 flags, Türkiye first.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "omaflag",
+    "description": "Pick the flag that waves in the Omarchy wordmark on the unlock screen.",
+    "category": "Appearance",
+    "aliases": ["flag", "flags", "bayrak", "plymouth", "unlock", "kilit"],
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
+}

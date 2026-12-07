@@ -1,0 +1,10 @@
+// Optional: makes Appearance > Unlock (Görünüm > Kilit aç) open the omaflag
+// picker. Merge into ~/.config/omarchy/extensions/omarchy-menu.jsonc.
+// The picker also has "Stock Omarchy", which restores the default screen.
+{
+  "appearance.unlock": {
+    "icon": "󰈻",
+    "aliases": ["unlock", "flag", "bayrak", "kilit"],
+    "action": "\"$HOME/.config/omarchy/plugins/io.github.tatlinr.omaflag/omaflag.sh\" menu"
+  }
+}
