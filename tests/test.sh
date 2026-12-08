@@ -83,7 +83,9 @@ else
 fi
 
 echo "== render =="
-if "$PLUGIN/omaflag.sh" render tr "$work/tr" >/dev/null; then
+if [[ ! -f $OMARCHY_PATH/default/plymouth/logo.png && ! -f /usr/share/plymouth/themes/omarchy/logo.png ]]; then
+  echo "  SKIP: no Omarchy wordmark to render against"
+elif "$PLUGIN/omaflag.sh" render tr "$work/tr" >/dev/null; then
   frames=$(find "$work/tr" -name 'logo-??.png' | wc -l)
   size=$(magick identify -format '%wx%h' "$work/tr/logo-00.png")
   want=$(magick identify -format '%wx%h' "$OMARCHY_PATH/default/plymouth/logo.png" 2>/dev/null \
